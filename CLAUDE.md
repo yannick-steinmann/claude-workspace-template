@@ -36,7 +36,7 @@ The key idea: **sessions compound.** Each session builds on what came before thr
 
 | Directory | Purpose |
 |-----------|---------|
-| `context/` | Who you are, what you're working on, what matters now. Read by `/prime` every session. This is the "wiki" — the persistent, compounding knowledge base. |
+| `context/` | Who you are, what you're working on, what matters now. Read by `/prime` every session. |
 | `plans/` | Implementation plans created via `/create-plan`. Executed via `/implement`. Has `index.md`. |
 | `outputs/` | Deliverables, analyses, reports, and work products. Has `index.md`. |
 | `projects/` | Project-specific context files. Loaded on demand when working on a specific project. Has `index.md`. |

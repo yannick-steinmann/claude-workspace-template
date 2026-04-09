@@ -2,23 +2,25 @@
 
 A starter template for building a persistent, compounding workspace with [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
 
-## The Idea
+## Why This Exists
 
 Most people use AI assistants as stateless tools — every conversation starts from zero. This workspace flips that: it gives Claude a structured memory of who you are, what you're working on, and what you've learned together. Each session builds on the last.
 
-The concept is inspired by [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): instead of re-deriving context every time, you maintain a persistent knowledge base that the LLM reads and updates. **Humans curate sources and ask questions; the LLM handles the bookkeeping.** Knowledge compounds rather than evaporates.
+The template is deliberately minimal. It's a starting point — a set of conventions and commands that you fill with your own context and extend with your own workflows. Clone it, make it yours, and let it grow with you.
 
-### Three layers
+### How it works
 
-1. **The Schema** (`CLAUDE.md`) — Rules, structure, conventions. Tells Claude how this workspace works. Loaded automatically at every session start.
-2. **The Wiki** (`context/`) — Five markdown files that capture who you are, your organization, your strategy, current state, and weekly priorities. Claude reads these to understand your world. Claude helps you keep them current.
-3. **The Work** (`plans/`, `outputs/`, `projects/`) — Artifacts you create together. Plans, deliverables, project notes. Indexed and cross-referenced.
+- **`CLAUDE.md`** tells Claude how the workspace is structured. It's loaded automatically at every session start.
+- **`context/`** holds five markdown files that describe who you are, your organization, your priorities, your current state, and this week's tasks. Claude reads these to understand your world and helps you keep them current.
+- **Commands** (`/prime`, `/wrap`, `/setup`, etc.) handle the session lifecycle — loading context, capturing learnings, syncing tasks.
+- **`plans/`, `outputs/`, `projects/`** are where the work lives. Plans, deliverables, project notes — indexed and easy to find.
 
 ### Why this works
 
 - **No cold starts.** `/prime` loads your full context in seconds. Claude knows your role, your priorities, your team — without you repeating it.
 - **Sessions compound.** `/wrap` captures what you learned, updates your weekly tasks, and syncs indexes. Next session picks up where you left off.
 - **Your context, your control.** Everything is plain markdown files in a git repo. No vendor lock-in, no databases, no magic. You can read, edit, and version everything.
+- **You decide what matters.** The template gives you the structure. You fill it with the context that's relevant to your work. Claude does the bookkeeping.
 
 ## Who This Is For
 
@@ -96,7 +98,7 @@ my-workspace/
 │   ├── create-plan.md         # /create-plan — planning
 │   ├── implement.md           # /implement — execution
 │   └── backup.md              # /backup — git backup
-├── context/                   # Your persistent context (the wiki)
+├── context/                   # Your persistent context
 ├── demo/                      # Example context files (fictional company)
 ├── plans/                     # Implementation plans
 ├── outputs/                   # Deliverables and work products
